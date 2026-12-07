@@ -45,5 +45,7 @@
         "condiciones de compra, despacho y garantía"
       ]
     ]
-  }
+  },
+  "nombre_html": "<span style=\"color:#2FD6D0\">Anny by CaecusLab</span>",
+  "creditos_html": "Hecho con <span style=\"font-size:.8em\">💜</span> en Santiago, Chile · Desarrollado por <a href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\" style=\"color:#f5f9ff;font-weight:inherit;text-decoration:none\">Gestix<span style=\"color:#00c2e0\">Pro</span></a>"
 }

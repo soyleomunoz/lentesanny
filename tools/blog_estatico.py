@@ -335,7 +335,7 @@ footer{{border-top:1px solid var(--bd);color:var(--mu);font-size:.88rem;padding:
   <a class="back" href="../{CFG.get('ancla_blog', '#blog')}">← Volver al blog</a>
 </main>
 <footer><div class="in">
-  <span>© {dt.date.today().year} {E(CFG['nombre'])}. Todos los derechos reservados.</span>
+  <span>© {dt.date.today().year} {CFG.get('nombre_html') or E(CFG['nombre'])}. Todos los derechos reservados.</span>
   <span>{creditos}</span>
 </div></footer>
 {COMPARTIR}

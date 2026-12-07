@@ -1902,8 +1902,8 @@ body.hero-video-ready.hero-in-view:not(.hero-video-off) .hero-video-off-btn{ dis
     </div>
 
     <div class="footer-bottom">
-      <span id="copyrightText">© 2026 Anny by CaecusLab. Todos los derechos reservados.</span>
-      <span>Hecho con 💛 en <span id="footerCity">Santiago, Chile</span> · Desarrollado por <a href="https://gestixpro.cl/" target="_blank" rel="noopener">GestixPro</a></span>
+      <span id="copyrightText">© 2026 <span style="color:#2FD6D0">Anny by CaecusLab</span>. Todos los derechos reservados.</span>
+      <span>Hecho con <span style="font-size:.8em">💜</span> en <span id="footerCity">Santiago, Chile</span> · Desarrollado por <a href="https://gestixpro.cl/" target="_blank" rel="noopener" style="color:#f5f9ff;font-weight:inherit;text-decoration:none">Gestix<span style="color:#00c2e0">Pro</span></a></span>
     </div>
   </div>
 </footer>
@@ -2775,8 +2775,8 @@ body.hero-video-ready.hero-in-view:not(.hero-video-off) .hero-video-off-btn{ dis
   /* ------------------------------------------------------------------
      FOOTER: dynamic year + city (defaults to Santiago, Chile)
      ------------------------------------------------------------------ */
-  document.getElementById('copyrightText').textContent =
-    '© ' + new Date().getFullYear() + ' Anny by CaecusLab. Todos los derechos reservados.';
+  document.getElementById('copyrightText').innerHTML =
+    '© ' + new Date().getFullYear() + ' <span style="color:#2FD6D0">Anny by CaecusLab</span>. Todos los derechos reservados.';
 
   /* ------------------------------------------------------------------
      LENTES: viaje de ida y vuelta entre el hero y "Qué es Anny" en un solo
