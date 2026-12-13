@@ -6,5 +6,12 @@
 ## Páginas principales
 
 - [Tienda](https://lentesanny.cl/): lentes Anny, kit completo, accesorios, cómo funciona y preguntas frecuentes
+- [Blog](https://lentesanny.cl/#blog): artículos sobre cómo funciona Anny, comunidad accesible y cómo acompañar a personas con discapacidad visual
 - [Política de privacidad](https://lentesanny.cl/privacidad.html): tratamiento de datos personales
 - [Términos y condiciones](https://lentesanny.cl/terminos.html): condiciones de compra, despacho y garantía
+
+## Blog de Anny
+
+- [Cómo funcionan los lentes inteligentes Anny: botones, sensores, micrófono y cámara](https://lentesanny.cl/blog/como-funcionan-los-lentes-anny.html): Un recorrido simple por las partes de Anny y lo que hace cada una, desde la detección de obstáculos hasta la lectura de imágenes y la asistencia remota.
+- [Comunidad accesible: cómo cada persona puede ayudar a construir una ciudad más inclusiva](https://lentesanny.cl/blog/comunidad-accesible-ciudad-inclusiva.html): Qué significa relevar lugares accesibles, rampas y zonas de peligro en la vía pública, y por qué la información compartida por la comunidad hace la diferencia.
+- [Cómo acompañar a una persona con discapacidad visual: consejos prácticos para el día a día](https://lentesanny.cl/blog/como-acompanar-a-una-persona-con-discapacidad-visual.html): Consejos simples para ofrecer ayuda con respeto, guiar al caminar, describir el entorno y apoyar la autonomía de una persona ciega o con baja visión.

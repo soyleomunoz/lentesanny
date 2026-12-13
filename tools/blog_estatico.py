@@ -331,6 +331,7 @@ footer{{border-top:1px solid var(--bd);color:var(--mu);font-size:.88rem;padding:
     {barra}
   </article>
   <section class="box" aria-label="{E(cta['titulo'])}"><h2>{E(cta['titulo'])}</h2><p>{E(cta['texto'])}</p><a class="btn" href="{cta['url']}" target="_blank" rel="noopener">{E(cta['boton'])}</a></section>
+  {CFG.get('anuncio_html', '')}
   {'<section class="more" aria-label="Más artículos"><h2>Más artículos</h2><ul>' + mas + '</ul></section>' if mas else ''}
   <a class="back" href="../{CFG.get('ancla_blog', '#blog')}">← Volver al blog</a>
 </main>

@@ -1229,7 +1229,58 @@ body.hero-video-ready.hero-in-view:not(.hero-video-off) .hero-video-off-btn{ dis
 </style>
 <!-- Verificación de dominio en Meta: reemplaza CODIGO y quita los signos de comentario.
 <meta name="facebook-domain-verification" content="CODIGO"> -->
-<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style>
+<style id="blog-css">
+/* ===== Blog (tarjetas + artículo en modal) ===== */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:26px;margin-top:42px;text-align:left}
+.blog-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #E3E3E8;border-radius:16px;overflow:hidden;text-decoration:none;color:#1C1C22;box-shadow:0 4px 20px rgba(75,46,90,.08);transition:transform .3s ease,box-shadow .3s ease}
+.blog-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(75,46,90,.18)}
+.blog-card:focus-visible{outline:3px solid #2FD6D0;outline-offset:3px}
+.blog-card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
+.blog-card-body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 24px;flex:1}
+.blog-card-cat{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4B2E5A}
+.blog-card-titulo{font-family:'Outfit',sans-serif;font-size:1.22rem;font-weight:700;line-height:1.22;color:#4B2E5A}
+.blog-card-resumen{font-size:.95rem;line-height:1.6;color:#6E6E76}
+.blog-card-meta{font-size:.8rem;color:#6E6E76}
+.blog-card-leer{margin-top:auto;padding-top:6px;font-weight:700;font-size:.92rem;color:#4B2E5A}
+.blog-modal{position:fixed;inset:0;z-index:3000;background:rgba(28,28,34,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto;overscroll-behavior:contain}
+.blog-modal[hidden]{display:none}
+.blog-modal-box{position:relative;width:100%;max-width:780px;background:#fff;color:#1C1C22;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+.blog-modal-box::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(135deg,#4B2E5A,#6B4580);z-index:1}
+.blog-modal-close{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#4B2E5A;font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.blog-modal-close:hover{background:#2FD6D0;color:#fff}
+.blog-modal .gx-share-btn{width:42px!important;height:42px!important;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.blog-modal-cover{display:block;width:100%;height:auto;aspect-ratio:21/8;object-fit:cover;background:#EFEAF4}
+.blog-modal-inner{padding:28px 38px 36px}
+.blog-modal-cat{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4B2E5A;background:#EFEAF4;border:1px solid #E3E3E8;padding:5px 12px;border-radius:999px}
+.blog-modal h2{font-family:'Outfit',sans-serif;font-weight:700;font-size:clamp(1.65rem,3.6vw,2.25rem);line-height:1.18;color:#4B2E5A;margin:14px 0 8px}
+.blog-modal-meta{font-size:.86rem;color:#6E6E76;margin:0 0 20px}
+.blog-modal-body{font-size:1.03rem;line-height:1.75;color:#1C1C22}
+.blog-modal-body h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.3;color:#4B2E5A;margin:28px 0 10px}
+.blog-modal-body p{margin:0 0 15px}
+.blog-modal-body ul,.blog-modal-body ol{margin:0 0 18px;padding-left:22px}
+.blog-modal-body li{margin-bottom:8px}
+.blog-modal-body strong{color:#4B2E5A}
+.blog-modal-body a{color:#4B2E5A}
+.blog-modal-nota{margin:22px 0 0;padding:13px 16px;border-left:4px solid #2FD6D0;border-radius:10px;background:#EFEAF4;font-size:.9rem;line-height:1.6;color:#6E6E76}
+.blog-modal-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 18px;margin-top:26px;padding:22px 24px;border-radius:16px;background:linear-gradient(135deg,#4B2E5A,#6B4580);color:#fff}
+.blog-modal-cta p{flex:1 1 240px;margin:0;line-height:1.55}
+.blog-modal-cta strong{display:block;font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:700;color:inherit;margin-bottom:2px}
+.blog-modal-cta .bm-cta-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:999px;background:#2FD6D0;color:#1C1C22;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.blog-modal-cta .bm-cta-btn:hover{transform:translateY(-2px)}
+.blog-modal-cta .bm-cta-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.blog-modal:not([hidden]) .blog-modal-box{animation:bm-entra .35s ease}@keyframes bm-entra{from{opacity:0;transform:translateY(18px)}}}
+@media (max-width:600px){.blog-modal{padding:12px 10px}.blog-modal-inner{padding:22px 20px 28px}.blog-modal-cta{padding:18px}.blog-modal-cta .bm-cta-btn{width:100%;white-space:normal;text-align:center}}
+</style>
+<style id="blog-nav-css">
+.blog-card.reveal.in:hover{transform:translateY(-5px)}
+#blog .blog-grid{margin-top:8px}
+@media (min-width:941px) and (max-width:1180px){.nav-links{gap:20px}.nav-links a{font-size:.92rem}}
+</style>
+<style id="gx-anuncio-css">@font-face{font-family:'Syne';font-weight:800;font-display:swap;src:url(assets/fonts/syne-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'DM Sans';font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-latin-500-normal.woff2) format('woff2')}aside.gx-ad{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;margin:1.6rem 0 .4rem;padding:15px 16px 10px;border:1px solid rgba(0,194,224,.5);border-radius:14px;background:linear-gradient(rgba(0,194,224,.07),rgba(0,194,224,.07)),#0b1b2c;animation:gx-pulso 3.2s ease-in-out infinite}aside.gx-ad::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(0,194,224,.22) 50%,transparent 65%);background-size:250% 100%;animation:gx-brillo 5.2s ease-in-out infinite}aside.gx-ad .gx-logo{display:inline-flex;flex-direction:column;align-items:flex-end;font-family:'Syne',system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.05;letter-spacing:-.02em;color:#fff;white-space:nowrap}aside.gx-ad .gx-logo b{font-weight:800;color:#00c2e0}aside.gx-ad .gx-logo small{display:block;margin-right:-.22em;margin-top:3px;font-family:'DM Sans',system-ui,sans-serif;font-size:.42em;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#7a8eab}aside.gx-ad .gx-pub{position:absolute;top:3px;left:16px;font-family:'DM Sans',system-ui,sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,236,245,.4)}aside.gx-ad a.gx-btn{flex:none;font-family:'DM Sans',system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.4;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#0a4bda,#1e6fff);color:#fff;text-decoration:none;white-space:nowrap;border:0}aside.gx-ad .gx-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}aside.gx-ad a.gx-btn.gx-btn-web{background:transparent;border:1px solid rgba(0,194,224,.6);color:#7fe3f2}aside.gx-ad a.gx-btn:hover{filter:brightness(1.12)}@keyframes gx-pulso{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 18px -2px rgba(0,194,224,.22)}}@keyframes gx-brillo{0%{background-position:120% 0}30.7%{background-position:-20% 0}30.8%{background-position:-20% 0}100%{background-position:120% 0}}@media (prefers-reduced-motion:reduce){aside.gx-ad,aside.gx-ad::after{animation:none}}@media (max-width:420px){aside.gx-ad .gx-logo{font-size:1.05rem}aside.gx-ad{padding:10px 12px}}</style>
+<script type="application/ld+json" id="ld-blog">{"@context": "https://schema.org", "@type": "Blog", "name": "Blog de Anny by CaecusLab", "url": "https://lentesanny.cl/#blog", "inLanguage": "es-CL", "publisher": {"@type": "Organization", "name": "Anny by CaecusLab", "url": "https://lentesanny.cl/"}, "blogPost": [{"@type": "BlogPosting", "headline": "Cómo funcionan los lentes inteligentes Anny: botones, sensores, micrófono y cámara", "url": "https://lentesanny.cl/blog/como-funcionan-los-lentes-anny.html", "datePublished": "2026-12-13", "image": "https://lentesanny.cl/og/blog/como-funcionan-los-lentes-anny.jpg", "description": "Un recorrido simple por las partes de Anny y lo que hace cada una, desde la detección de obstáculos hasta la lectura de imágenes y la asistencia remota."}, {"@type": "BlogPosting", "headline": "Comunidad accesible: cómo cada persona puede ayudar a construir una ciudad más inclusiva", "url": "https://lentesanny.cl/blog/comunidad-accesible-ciudad-inclusiva.html", "datePublished": "2026-12-13", "image": "https://lentesanny.cl/og/blog/comunidad-accesible-ciudad-inclusiva.jpg", "description": "Qué significa relevar lugares accesibles, rampas y zonas de peligro en la vía pública, y por qué la información compartida por la comunidad hace la diferencia."}, {"@type": "BlogPosting", "headline": "Cómo acompañar a una persona con discapacidad visual: consejos prácticos para el día a día", "url": "https://lentesanny.cl/blog/como-acompanar-a-una-persona-con-discapacidad-visual.html", "datePublished": "2026-12-13", "image": "https://lentesanny.cl/og/blog/como-acompanar-a-una-persona-con-discapacidad-visual.jpg", "description": "Consejos simples para ofrecer ayuda con respeto, guiar al caminar, describir el entorno y apoyar la autonomía de una persona ciega o con baja visión."}]}</script>
+</head>
 <body class="hero-in-view">
 
 <a href="#main" class="skip-link">Saltar al contenido principal</a>
@@ -1249,6 +1300,7 @@ body.hero-video-ready.hero-in-view:not(.hero-video-off) .hero-video-off-btn{ dis
       <a href="#productos" class="nav-shop">Tienda</a>
       <a href="#testimonios">Testimonios</a>
       <a href="#tutoriales">Tutoriales</a>
+      <a href="#blog">Blog</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="nav-actions">
@@ -1546,6 +1598,49 @@ body.hero-video-ready.hero-in-view:not(.hero-video-off) .hero-video-off-btn{ dis
     <li>JB</li>
   </ul>
     <p class="anid-note">Proyecto respaldado por ANID, Agencia Nacional de Investigación y Desarrollo de Chile (ver pie de página).</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     BLOG
+     ========================================================================== -->
+<section class="section" id="blog" aria-label="Blog">
+  <div class="container">
+    <span class="eyebrow">Blog</span>
+    <h2 class="section-title">Autonomía, accesibilidad e inclusión</h2>
+    <p class="section-sub">Artículos para conocer Anny, construir una ciudad más accesible y acompañar mejor a las personas con discapacidad visual.</p>
+    <div class="blog-grid">
+      <a class="blog-card reveal" href="blog/como-funcionan-los-lentes-anny.html" data-articulo="como-funcionan-los-lentes-anny">
+        <img src="img/blog/como-funcionan-los-lentes-anny.jpg" alt="" width="1200" height="630" loading="lazy">
+        <span class="blog-card-body">
+          <span class="blog-card-cat">Conoce Anny</span>
+          <span class="blog-card-titulo">Cómo funcionan los lentes inteligentes Anny: botones, sensores, micrófono y cámara</span>
+          <span class="blog-card-resumen">Un recorrido simple por las partes de Anny y lo que hace cada una, desde la detección de obstáculos hasta la lectura de imágenes y la asistencia remota.</span>
+          <span class="blog-card-meta">13 de diciembre de 2026 · 3 min de lectura</span>
+          <span class="blog-card-leer">Leer artículo <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="blog-card reveal" href="blog/comunidad-accesible-ciudad-inclusiva.html" data-articulo="comunidad-accesible-ciudad-inclusiva">
+        <img src="img/blog/comunidad-accesible-ciudad-inclusiva.jpg" alt="" width="1200" height="630" loading="lazy">
+        <span class="blog-card-body">
+          <span class="blog-card-cat">Comunidad</span>
+          <span class="blog-card-titulo">Comunidad accesible: cómo cada persona puede ayudar a construir una ciudad más inclusiva</span>
+          <span class="blog-card-resumen">Qué significa relevar lugares accesibles, rampas y zonas de peligro en la vía pública, y por qué la información compartida por la comunidad hace la diferencia.</span>
+          <span class="blog-card-meta">13 de diciembre de 2026 · 3 min de lectura</span>
+          <span class="blog-card-leer">Leer artículo <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="blog-card reveal" href="blog/como-acompanar-a-una-persona-con-discapacidad-visual.html" data-articulo="como-acompanar-a-una-persona-con-discapacidad-visual">
+        <img src="img/blog/como-acompanar-a-una-persona-con-discapacidad-visual.jpg" alt="" width="1200" height="630" loading="lazy">
+        <span class="blog-card-body">
+          <span class="blog-card-cat">Inclusión</span>
+          <span class="blog-card-titulo">Cómo acompañar a una persona con discapacidad visual: consejos prácticos para el día a día</span>
+          <span class="blog-card-resumen">Consejos simples para ofrecer ayuda con respeto, guiar al caminar, describir el entorno y apoyar la autonomía de una persona ciega o con baja visión.</span>
+          <span class="blog-card-meta">13 de diciembre de 2026 · 3 min de lectura</span>
+          <span class="blog-card-leer">Leer artículo <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1869,6 +1964,7 @@ body.hero-video-ready.hero-in-view:not(.hero-video-off) .hero-video-off-btn{ dis
           <li><a href="#productos" class="footer-shop-link">Tienda</a></li>
           <li><a href="#testimonios">Testimonios</a></li>
           <li><a href="#tutoriales">Tutoriales</a></li>
+          <li><a href="#blog">Blog</a></li>
         </ul>
       </div>
       <div class="footer-col footer-col--shop">
@@ -1907,6 +2003,135 @@ body.hero-video-ready.hero-in-view:not(.hero-video-off) .hero-video-off-btn{ dis
     </div>
   </div>
 </footer>
+
+<!-- ===== ARTÍCULOS DEL BLOG (modales) ===== -->
+<div class="blog-modal" id="articulo-como-funcionan-los-lentes-anny" data-slug="como-funcionan-los-lentes-anny" data-fecha="2026-12-13" data-lectura="3" data-portada="img/blog/como-funcionan-los-lentes-anny.jpg" data-portada-alt="Lentes inteligentes Anny sobre un fondo morado con destellos turquesa" data-resumen="Un recorrido simple por las partes de Anny y lo que hace cada una, desde la detección de obstáculos hasta la lectura de imágenes y la asistencia remota." role="dialog" aria-modal="true" aria-labelledby="titulo-como-funcionan-los-lentes-anny" hidden>
+  <div class="blog-modal-box">
+    <button type="button" class="gx-share-btn" data-gx-compartir data-url="blog/como-funcionan-los-lentes-anny.html" data-titulo="Cómo funcionan los lentes inteligentes Anny: botones, sensores, micrófono y cámara" style="position:absolute;top:12px;right:62px;z-index:2" aria-label="Compartir este artículo" title="Compartir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+    <button type="button" class="blog-modal-close" aria-label="Cerrar artículo">&times;</button>
+    <img class="blog-modal-cover" src="img/blog/como-funcionan-los-lentes-anny.jpg" alt="" loading="lazy" width="1200" height="630">
+    <div class="blog-modal-inner">
+      <span class="blog-modal-cat">Conoce Anny</span>
+      <h2 id="titulo-como-funcionan-los-lentes-anny">Cómo funcionan los lentes inteligentes Anny: botones, sensores, micrófono y cámara</h2>
+      <p class="blog-modal-meta">13 de diciembre de 2026 · 3 min de lectura</p>
+      <div class="blog-modal-body">
+<p>Anny es un dispositivo en formato de lentes inteligentes, desarrollado por CaecusLab, que usa inteligencia artificial para ayudar a personas con discapacidad visual a moverse con mayor confianza e independencia por la ciudad. Si estás conociendo Anny o acompañas a alguien que lo usará, aquí te contamos qué hace cada una de sus partes.</p>
+<h3>Las cuatro partes de Anny</h3>
+<ul>
+<li><strong>Botones:</strong> uno enciende y apaga los sensores, y otro activa el micrófono para el reconocedor de voz.</li>
+<li><strong>Sensores y motores vibradores:</strong> detectan objetos a la altura de los hombros y el rostro, y avisan con vibraciones en las patillas del lente.</li>
+<li><strong>Micrófono y parlantes:</strong> permiten dar comandos de voz y escuchar las indicaciones de la guía GPS o de un tutor durante una ayuda.</li>
+<li><strong>Cámara:</strong> permite la detección e identificación de objetos en tiempo real, y que un tutor elegido por la persona usuaria se conecte para resolver una situación en conjunto.</li>
+</ul>
+<h3>Del entorno a tu oído, en cuatro pasos</h3>
+<ol>
+<li><strong>Anny observa:</strong> los lentes capturan el entorno inmediato, como textos, objetos y obstáculos.</li>
+<li><strong>La IA interpreta:</strong> el sistema procesa esa información y la convierte en una descripción clara.</li>
+<li><strong>Te lo cuenta:</strong> recibes la información de forma audible, en tiempo real, mientras sigues caminando.</li>
+<li><strong>Actúas con confianza:</strong> decides y te mueves con más seguridad, con el apoyo de Anny y, si lo necesitas, de un familiar.</li>
+</ol>
+<h3>Lo que Anny puede hacer por ti en el día a día</h3>
+<ul>
+<li><strong>Lectura de imágenes:</strong> describe de forma audible los textos y objetos que aparecen en una imagen.</li>
+<li><strong>Entornos urbanos:</strong> detecta objetos de la cintura hacia arriba, para ayudarte a evitar golpes.</li>
+<li><strong>Asistencia remota:</strong> te conecta con un familiar para resolver juntos situaciones cotidianas.</li>
+<li><strong>GPS accesible:</strong> te guía de un origen a un destino con descripciones audibles y te indica dónde estás en la vía pública.</li>
+<li><strong>Comunidad accesible:</strong> permite que la comunidad releve lugares accesibles, rampas y zonas de peligro.</li>
+</ul>
+<h3>Un complemento, no un reemplazo</h3>
+<p>Anny es una herramienta de asistencia complementaria. No reemplaza el bastón guía ni otras ayudas técnicas certificadas cuando corresponda: se suma a ellas para que tengas más información sobre lo que te rodea. Por ejemplo, el bastón explora el suelo frente a ti, mientras que los sensores de Anny están pensados para objetos que quedan más arriba.</p>
+<p>Si quieres aprender a usarlo paso a paso, en esta misma página encontrarás tutoriales en video y en audio, y puedes escribir al equipo de CaecusLab si tienes dudas técnicas.</p>
+      </div>
+      <p class="blog-modal-nota">Anny es una herramienta de asistencia complementaria. No reemplaza el bastón guía ni otras ayudas técnicas certificadas cuando corresponda.</p>
+      <div class="blog-modal-cta"><p><strong>¿Quieres saber más sobre Anny?</strong>Escríbenos y el equipo de CaecusLab resolverá tus dudas.</p><a href="#contacto" class="bm-cta-btn" data-cerrar-articulo>Contactar al equipo</a></div>
+      <aside class="gx-ad" aria-label="Publicidad de GestixPro"><span class="gx-pub">Publicidad</span><span class="gx-logo"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class="gx-btns"><a class="gx-btn gx-btn-web" href="https://gestixpro.cl" target="_blank" rel="noopener sponsored">Visitar web</a><a class="gx-btn" href="https://wa.me/56975233425?text=Hola%20GestixPro%2C%20vengo%20desde%20lentesanny.cl.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener sponsored">Escribir por WhatsApp</a></span></aside>
+    </div>
+  </div>
+</div>
+<div class="blog-modal" id="articulo-comunidad-accesible-ciudad-inclusiva" data-slug="comunidad-accesible-ciudad-inclusiva" data-fecha="2026-12-13" data-lectura="3" data-portada="img/blog/comunidad-accesible-ciudad-inclusiva.jpg" data-portada-alt="Ilustración de un mapa urbano con marcadores turquesa que señalan rampas y lugares accesibles" data-resumen="Qué significa relevar lugares accesibles, rampas y zonas de peligro en la vía pública, y por qué la información compartida por la comunidad hace la diferencia." role="dialog" aria-modal="true" aria-labelledby="titulo-comunidad-accesible-ciudad-inclusiva" hidden>
+  <div class="blog-modal-box">
+    <button type="button" class="gx-share-btn" data-gx-compartir data-url="blog/comunidad-accesible-ciudad-inclusiva.html" data-titulo="Comunidad accesible: cómo cada persona puede ayudar a construir una ciudad más inclusiva" style="position:absolute;top:12px;right:62px;z-index:2" aria-label="Compartir este artículo" title="Compartir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+    <button type="button" class="blog-modal-close" aria-label="Cerrar artículo">&times;</button>
+    <img class="blog-modal-cover" src="img/blog/comunidad-accesible-ciudad-inclusiva.jpg" alt="" loading="lazy" width="1200" height="630">
+    <div class="blog-modal-inner">
+      <span class="blog-modal-cat">Comunidad</span>
+      <h2 id="titulo-comunidad-accesible-ciudad-inclusiva">Comunidad accesible: cómo cada persona puede ayudar a construir una ciudad más inclusiva</h2>
+      <p class="blog-modal-meta">13 de diciembre de 2026 · 3 min de lectura</p>
+      <div class="blog-modal-body">
+<p>Moverse por la ciudad con discapacidad visual no depende solo de la persona: depende también de cómo están diseñadas las calles, de los obstáculos que aparecen en el camino y de la información disponible sobre cada lugar. Por eso la accesibilidad es una tarea compartida, y la comunidad puede aportar mucho más de lo que parece.</p>
+<h3>¿Qué es la comunidad accesible de Anny?</h3>
+<p>Anny es colaborativa: permite que la comunidad releve lugares accesibles, identifique rampas y entornos de peligro en la vía pública, y también lugares de interés turístico. Cada dato que alguien comparte puede servirle a otra persona que pasa por el mismo lugar.</p>
+<h3>Qué tipo de información ayuda</h3>
+<ul>
+<li><strong>Rampas y accesos:</strong> dónde están, si permiten entrar sin escalones y si se encuentran en buen estado.</li>
+<li><strong>Zonas de peligro:</strong> veredas rotas, excavaciones, obras sin señalizar o elementos que sobresalen a la altura de la cabeza, como letreros, toldos o ramas.</li>
+<li><strong>Lugares accesibles:</strong> comercios, servicios o espacios públicos que facilitan la visita de personas con discapacidad.</li>
+<li><strong>Lugares de interés turístico:</strong> puntos que vale la pena conocer y cómo llegar a ellos.</li>
+</ul>
+<h3>Pequeñas acciones que hacen una gran diferencia</h3>
+<ul>
+<li>No estaciones vehículos, bicicletas o scooters sobre la vereda, en rampas ni frente a pasos peatonales.</li>
+<li>Si tienes un negocio, mantén despejado el acceso y avisa con claridad si hay escalones o cambios de nivel.</li>
+<li>Cuida que la vegetación de tu casa no invada la vereda a la altura del rostro.</li>
+<li>Si ves un peligro en la vía pública, compártelo con la comunidad y repórtalo a tu municipalidad.</li>
+</ul>
+<h3>La inclusión también es un derecho</h3>
+<p>En Chile, la Ley 20.422 establece normas sobre igualdad de oportunidades e inclusión social de las personas con discapacidad, incluida la accesibilidad del entorno. Las normas son un punto de partida, pero la ciudad cambia todos los días, y la información que comparte la comunidad ayuda a que cada persona pueda planificar sus recorridos con más tranquilidad.</p>
+<p>Ser autónomos, desarrollarse, insertarse socialmente y acceder al trabajo es un derecho de todos. Construir una ciudad más accesible empieza por mirar el camino pensando también en quien viene detrás.</p>
+      </div>
+      <p class="blog-modal-nota">Anny es una herramienta de asistencia complementaria. No reemplaza el bastón guía ni otras ayudas técnicas certificadas cuando corresponda.</p>
+      <div class="blog-modal-cta"><p><strong>¿Quieres saber más sobre Anny?</strong>Escríbenos y el equipo de CaecusLab resolverá tus dudas.</p><a href="#contacto" class="bm-cta-btn" data-cerrar-articulo>Contactar al equipo</a></div>
+      <aside class="gx-ad" aria-label="Publicidad de GestixPro"><span class="gx-pub">Publicidad</span><span class="gx-logo"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class="gx-btns"><a class="gx-btn gx-btn-web" href="https://gestixpro.cl" target="_blank" rel="noopener sponsored">Visitar web</a><a class="gx-btn" href="https://wa.me/56975233425?text=Hola%20GestixPro%2C%20vengo%20desde%20lentesanny.cl.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener sponsored">Escribir por WhatsApp</a></span></aside>
+    </div>
+  </div>
+</div>
+<div class="blog-modal" id="articulo-como-acompanar-a-una-persona-con-discapacidad-visual" data-slug="como-acompanar-a-una-persona-con-discapacidad-visual" data-fecha="2026-12-13" data-lectura="3" data-portada="img/blog/como-acompanar-a-una-persona-con-discapacidad-visual.jpg" data-portada-alt="Dos personas caminando juntas, una de ellas toma el brazo de la otra" data-resumen="Consejos simples para ofrecer ayuda con respeto, guiar al caminar, describir el entorno y apoyar la autonomía de una persona ciega o con baja visión." role="dialog" aria-modal="true" aria-labelledby="titulo-como-acompanar-a-una-persona-con-discapacidad-visual" hidden>
+  <div class="blog-modal-box">
+    <button type="button" class="gx-share-btn" data-gx-compartir data-url="blog/como-acompanar-a-una-persona-con-discapacidad-visual.html" data-titulo="Cómo acompañar a una persona con discapacidad visual: consejos prácticos para el día a día" style="position:absolute;top:12px;right:62px;z-index:2" aria-label="Compartir este artículo" title="Compartir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+    <button type="button" class="blog-modal-close" aria-label="Cerrar artículo">&times;</button>
+    <img class="blog-modal-cover" src="img/blog/como-acompanar-a-una-persona-con-discapacidad-visual.jpg" alt="" loading="lazy" width="1200" height="630">
+    <div class="blog-modal-inner">
+      <span class="blog-modal-cat">Inclusión</span>
+      <h2 id="titulo-como-acompanar-a-una-persona-con-discapacidad-visual">Cómo acompañar a una persona con discapacidad visual: consejos prácticos para el día a día</h2>
+      <p class="blog-modal-meta">13 de diciembre de 2026 · 3 min de lectura</p>
+      <div class="blog-modal-body">
+<p>Muchas personas quieren ayudar a alguien ciego o con baja visión, pero no saben cómo hacerlo sin incomodar. La clave es simple: preguntar, escuchar y respetar la autonomía de la otra persona. Estos consejos te sirven tanto si eres familiar como si te encuentras con alguien en la calle.</p>
+<h3>Primero, pregunta</h3>
+<ul>
+<li>Preséntate y pregunta si necesita ayuda antes de hacer cualquier cosa. Un “¿te puedo ayudar?” basta.</li>
+<li>Si te dice que no, respeta su respuesta: muchas personas conocen muy bien su recorrido.</li>
+<li>Háblale directamente a ella, no a quien la acompaña.</li>
+</ul>
+<h3>Al caminar juntos</h3>
+<ul>
+<li>Ofrece tu brazo y deja que ella lo tome, normalmente por sobre el codo. Así puede seguir tus movimientos medio paso atrás.</li>
+<li>No la empujes ni la tomes del brazo sin aviso, y nunca agarres su bastón.</li>
+<li>Avisa antes de escalones, cambios de nivel, puertas o pasos estrechos, y di si suben o bajan.</li>
+<li>Si va con perro guía, no lo acaricies ni lo distraigas: está trabajando.</li>
+</ul>
+<h3>Describe con claridad</h3>
+<ul>
+<li>Usa referencias concretas: “a tu derecha”, “dos pasos adelante”, en vez de “allí” o “por acá”.</li>
+<li>Si le indicas una silla, puedes guiar su mano hasta el respaldo para que se ubique.</li>
+<li>Avisa cuando llegues y cuando te vayas, para que no quede hablándole a alguien que ya no está.</li>
+<li>Puedes usar con naturalidad palabras como “ver” o “mirar”: son parte del lenguaje cotidiano.</li>
+</ul>
+<h3>En casa y en el trabajo</h3>
+<ul>
+<li>Deja las puertas totalmente abiertas o totalmente cerradas: las entreabiertas son un riesgo.</li>
+<li>No cambies objetos de lugar sin avisar.</li>
+<li>Comparte documentos en formatos que se puedan leer con lectores de pantalla.</li>
+</ul>
+<h3>Acompañar también a distancia</h3>
+<p>No siempre es posible estar físicamente al lado. Con la asistencia remota de Anny, un familiar elegido por la persona usuaria puede conectarse a la cámara de los lentes para resolver en conjunto una situación cotidiana, como encontrar una entrada o leer un aviso. Así el apoyo llega cuando se necesita, sin quitarle independencia.</p>
+<p>Acompañar bien no es hacer las cosas por la otra persona: es ofrecer la ayuda justa para que pueda moverse con confianza.</p>
+      </div>
+      <p class="blog-modal-nota">Anny es una herramienta de asistencia complementaria. No reemplaza el bastón guía ni otras ayudas técnicas certificadas cuando corresponda.</p>
+      <div class="blog-modal-cta"><p><strong>¿Quieres saber más sobre Anny?</strong>Escríbenos y el equipo de CaecusLab resolverá tus dudas.</p><a href="#contacto" class="bm-cta-btn" data-cerrar-articulo>Contactar al equipo</a></div>
+      <aside class="gx-ad" aria-label="Publicidad de GestixPro"><span class="gx-pub">Publicidad</span><span class="gx-logo"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class="gx-btns"><a class="gx-btn gx-btn-web" href="https://gestixpro.cl" target="_blank" rel="noopener sponsored">Visitar web</a><a class="gx-btn" href="https://wa.me/56975233425?text=Hola%20GestixPro%2C%20vengo%20desde%20lentesanny.cl.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener sponsored">Escribir por WhatsApp</a></span></aside>
+    </div>
+  </div>
+</div>
 
 <!-- ==========================================================================
      CART DRAWER
@@ -3238,7 +3463,7 @@ window.TRACKING = {
     }
   }
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('.gx-ad, .gx-share-pop')) return;
     var h = a.getAttribute('href') || '';
     if (isCheckout(a)) { forward(a); track('InitiateCheckout', T.googleAdsCheckoutLabel); }
     else if (isSchedule(a)) track('Schedule', T.googleAdsLeadLabel);
@@ -3285,5 +3510,249 @@ window.TRACKING = {
   if (c === 'granted') load(); else if (c !== 'denied') show();
 })();
 </script>
+<script id="blog-js">
+// ── Blog: cada tarjeta enlaza a la página estática del artículo (blog/<slug>.html),
+//    que es la que indexan Google y los buscadores de IA; en la portada se lee en un modal.
+(function(){
+  var abierto = null, origen = null;
+  function cerrarOtros(){
+    var pp = document.getElementById('politica-de-privacidad');
+    if (pp && pp.open && pp.close) pp.close();
+    var nl = document.getElementById('navLinks'); if (nl && nl.classList.contains('is-open')) { nl.classList.remove('is-open'); var nt = document.getElementById('navToggle'); if (nt) nt.setAttribute('aria-expanded','false'); } var cd = document.getElementById('cartDrawer'); if (cd && cd.classList.contains('open')) { var cc = cd.querySelector('[data-cart-close], .cart-close'); if (cc) cc.click(); }
+  }
+  function abrir(slug){
+    var m = document.getElementById('articulo-' + slug);
+    if (!m) return false;
+    if (abierto && abierto !== m) cerrar(true);
+    cerrarOtros();
+    if (!abierto) origen = document.activeElement;
+    m.hidden = false; abierto = m;
+    document.documentElement.classList.add('blog-modal-abierto');
+    m.scrollTop = 0;
+    m.querySelector('.blog-modal-close').focus({preventScroll:true});
+    if (history.replaceState) history.replaceState(null, '', '#articulo-' + slug);
+    return true;
+  }
+  function cerrar(sinFoco){
+    if (!abierto) return;
+    abierto.hidden = true; abierto = null;
+    document.documentElement.classList.remove('blog-modal-abierto');
+    if (history.replaceState && location.hash.indexOf('#articulo-') === 0) history.replaceState(null, '', location.pathname + location.search + '#blog');
+    if (!sinFoco && origen && origen.focus) origen.focus({preventScroll:true});
+  }
+  window.blogAbrirArticulo = abrir; window.blogCerrarArticulo = cerrar;
+  document.querySelectorAll('.blog-card[data-articulo]').forEach(function(card){
+    card.addEventListener('click', function(e){
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      if (abrir(card.getAttribute('data-articulo'))) e.preventDefault();
+    });
+  });
+  document.querySelectorAll('.blog-modal').forEach(function(m){
+    m.querySelector('.blog-modal-close').addEventListener('click', function(){ cerrar(); });
+    m.addEventListener('click', function(e){ if (e.target === m) cerrar(); });
+  });
+  // El botón del llamado a la acción cierra el artículo antes de llevar al contacto
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('[data-cerrar-articulo]')) cerrar(true);
+  }, true);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && abierto) cerrar(); });
+  if (location.hash.indexOf('#articulo-') === 0) abrir(decodeURIComponent(location.hash.slice(10)));
+})();
+</script>
+<style id="gx-compartir-tema">:root{--gx-bg:#4B2E5A;--gx-fg:#ffffff;--gx-bg-hover:#2FD6D0;--gx-fg-hover:#1C1C22}</style>
+<!-- ═══ GestixPro · Compartir (menú compacto: copiar, Instagram, Facebook, WhatsApp, correo) ═══
+     Uso: cualquier botón con  onclick="gxCompartir(this, URL, TÍTULO)"  o con los atributos
+     data-gx-compartir data-url="..." data-titulo="..."  (si falta data-url usa la página actual).
+     Tarjetas del blog: gxTarjetas('selector') agrega el botón a cada tarjeta (también a las
+     que se creen después con JS), con la URL del enlace blog/... de la tarjeta y su título.
+     Colores: definir en :root --gx-bg, --gx-fg, --gx-bg-hover y --gx-fg-hover con la marca.
+     data-url="auto": usa el último artículo abierto (window.gxArticuloActual), que se registra
+     solo al hacer clic en cualquier enlace a blog/... o en la tarjeta que lo contiene.
+     El menú se dibuja sobre el body con posición fija, así funciona dentro de modales. -->
+<style id="gx-compartir-css">
+.gx-share-btn{width:2.2rem;height:2.2rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--gx-bg,#1d1d1f);color:var(--gx-fg,#fff);cursor:pointer;padding:0;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .15s,background .2s,color .2s}
+.gx-share-btn:hover,.gx-share-btn:focus-visible,.gx-share-btn[aria-expanded="true"]{background:var(--gx-bg-hover,#444);color:var(--gx-fg-hover,#fff);transform:scale(1.06)}
+.gx-share-btn:focus-visible{outline:2px solid var(--gx-bg,#1d1d1f);outline-offset:2px}
+.gx-share-card{position:absolute;right:var(--gx-card-x,14px);bottom:var(--gx-card-y,14px);z-index:3;width:2.1rem;height:2.1rem}
+.gx-share-btn svg{width:1.05rem;height:1.05rem}
+.gx-share-pop,.gx-share-tip{margin:0;inset:auto;border:0;overflow:visible}
+.gx-share-pop{position:fixed;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:999px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);opacity:0;transform:translateY(4px) scale(.96);transition:opacity .15s,transform .15s;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.gx-share-pop.on{opacity:1;transform:none}
+.gx-share-pop a,.gx-share-pop button{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:0;padding:0;margin:0;cursor:pointer;color:#fff;text-decoration:none;transition:transform .15s,filter .15s;position:relative}
+.gx-share-pop a:hover,.gx-share-pop button:hover,.gx-share-pop a:focus-visible,.gx-share-pop button:focus-visible{transform:translateY(-2px);filter:brightness(1.08)}
+.gx-share-pop :focus-visible{outline:2px solid #1d1d1f;outline-offset:2px}
+.gx-share-pop svg{width:16px;height:16px;fill:currentColor}
+.gx-share-pop .gx-copy{background:#5f6368}.gx-share-pop .gx-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.gx-share-pop .gx-fb{background:#1877F2}.gx-share-pop .gx-wa{background:#25D366}.gx-share-pop .gx-mail{background:#EA4335}
+.gx-share-tip{position:fixed;z-index:2147483001;background:#1d1d1f;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:6px 10px;border-radius:8px;max-width:260px;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s}
+.gx-share-tip.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.gx-share-pop,.gx-share-pop a,.gx-share-pop button{transition:none}}
+</style>
+<script id="gx-compartir-js">
+(function(){
+  if (window.gxCompartir) return;
+  var I = {
+    share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>',
+    copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM7.1 21a4.1 4.1 0 0 1-2.9-7l2.8-2.8a1 1 0 1 1 1.4 1.4l-2.8 2.8a2.1 2.1 0 0 0 3 3l2.8-2.8a1 1 0 1 1 1.4 1.4L10 19.8A4.1 4.1 0 0 1 7.1 21zm9.3-7.4a1 1 0 0 1-.7-1.7l2.8-2.8a2.1 2.1 0 0 0-3-3l-2.8 2.8a1 1 0 1 1-1.4-1.4L14 4.2a4.1 4.1 0 0 1 5.8 5.8l-2.8 2.8a1 1 0 0 1-.6.8z"/></svg>',
+    ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.2a5.4 5.4 0 0 0-1.5-3.9 5.5 5.5 0 0 0-3.9-1.5C15 2.7 9 2.7 7.5 2.8a5.5 5.5 0 0 0-3.9 1.5 5.5 5.5 0 0 0-1.5 3.9C2 9.7 2 15.7 2.1 17.2a5.4 5.4 0 0 0 1.5 3.9 5.5 5.5 0 0 0 3.9 1.5c1.5.1 7.5.1 9 0a5.4 5.4 0 0 0 3.9-1.5 5.5 5.5 0 0 0 1.5-3.9c.1-1.5.1-7.5 0-9zm-2 10.6a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.2.4s-4.1.1-5.2-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.2s-.1-4.1.4-5.2a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.2-.4s4.1-.1 5.2.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.2s.1 4.1-.4 5.2z"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1A28 28 0 0 0 14.6 2C11.9 2 10 3.7 10 6.7v2.8H7v4h3V22h4z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.6.6 0 0 0 0-.5c0-.1-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zm8.4-18.2A11.8 11.8 0 0 0 1.9 17.8L.2 24l6.3-1.7A11.8 11.8 0 0 0 12 23.7 11.9 11.9 0 0 0 20.4 3.6z"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg>'
+  };
+  window.gxIconoCompartir = I.share;
+  var pop = null, tip = null, origen = null, tTip;
+  function cerrar(volverFoco){
+    if (!pop) return;
+    try { if (pop.hidePopover) pop.hidePopover(); } catch (e) {}
+    pop.remove(); pop = null;
+    document.removeEventListener('click', fuera, true);
+    document.removeEventListener('keydown', teclas, true);
+    window.removeEventListener('scroll', reubicar, true);
+    window.removeEventListener('resize', reubicar);
+    if (origen) { origen.setAttribute('aria-expanded', 'false'); if (volverFoco) origen.focus(); }
+  }
+  function fuera(e){ if (pop && !pop.contains(e.target) && e.target !== origen && !origen.contains(e.target)) cerrar(false); }
+  function teclas(e){
+    if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); cerrar(true); return; }
+    if (!pop || !/^Arrow(Left|Right)$/.test(e.key)) return;
+    var it = [].slice.call(pop.querySelectorAll('a,button')), i = it.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    it[(i + (e.key === 'ArrowRight' ? 1 : it.length - 1)) % it.length].focus();
+  }
+  function reubicar(){
+    if (!pop || !origen) return;
+    var r = origen.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, m = 8;
+    var top = r.bottom + m;
+    if (top + h > window.innerHeight - m) top = r.top - h - m;
+    var left = r.left + r.width / 2 - w / 2;
+    left = Math.max(m, Math.min(left, window.innerWidth - w - m));
+    pop.style.top = Math.max(m, top) + 'px'; pop.style.left = left + 'px';
+  }
+  function aviso(texto){
+    if (!tip) { tip = document.createElement('div'); tip.className = 'gx-share-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); }
+    tip.textContent = texto;
+    capaSuperior(tip);
+    var r = (origen || document.body).getBoundingClientRect();
+    tip.style.left = '-9999px'; tip.classList.add('on');
+    var w = tip.offsetWidth, top = r.top - tip.offsetHeight - 10;
+    if (top < 8) top = r.bottom + 10;
+    tip.style.top = top + 'px';
+    tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + 'px';
+    clearTimeout(tTip); tTip = setTimeout(function(){ tip.classList.remove('on'); }, 2600);
+  }
+  function copiar(url){
+    function viejo(){
+      var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); return Promise.resolve(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(url).then(function(){ return true; }, viejo);
+    return viejo();
+  }
+  // Los <dialog> abiertos con showModal() quedan en la "capa superior" del navegador: el menú
+  // también debe ir ahí (API popover) para no quedar escondido detrás del modal.
+  function capaSuperior(el){
+    if (!el.showPopover) return;
+    el.setAttribute('popover', 'manual');
+    try { if (el.matches(':popover-open')) el.hidePopover(); el.showPopover(); } catch (e) {}
+  }
+  function abrir(u){ window.open(u, '_blank', 'noopener,noreferrer,width=640,height=560'); }
+  window.gxCompartir = function(btn, url, titulo){
+    if (btn && btn.preventDefault) { btn.preventDefault(); btn = btn.currentTarget; }
+    var act = window.gxArticuloActual || {};
+    if (url === 'auto') { url = act.url || location.href; titulo = titulo || act.titulo; }
+    url = url || (btn && btn.getAttribute('data-url')) || (document.querySelector('link[rel=canonical]') || {}).href || location.href;
+    try { url = new URL(url, location.href).href; } catch (e) {}
+    titulo = (titulo || (btn && btn.getAttribute('data-titulo')) || document.title || '').trim();
+    if (pop && origen === btn) { cerrar(true); return; }
+    cerrar(false);
+    origen = btn; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-haspopup', 'true');
+    var u = encodeURIComponent(url), t = encodeURIComponent(titulo);
+    pop = document.createElement('div');
+    pop.className = 'gx-share-pop'; pop.setAttribute('role', 'group'); pop.setAttribute('aria-label', 'Compartir');
+    pop.innerHTML =
+      '<button type="button" class="gx-copy" data-a="copy" title="Copiar enlace" aria-label="Copiar enlace">' + I.copy + '</button>' +
+      '<button type="button" class="gx-ig" data-a="ig" title="Compartir en Instagram" aria-label="Compartir en Instagram">' + I.ig + '</button>' +
+      '<a class="gx-fb" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener" title="Compartir en Facebook" aria-label="Compartir en Facebook">' + I.fb + '</a>' +
+      '<a class="gx-wa" href="https://api.whatsapp.com/send?text=' + t + '%20' + u + '" target="_blank" rel="noopener" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">' + I.wa + '</a>' +
+      '<a class="gx-mail" href="mailto:?subject=' + t + '&body=' + t + '%0A%0A' + u + '" title="Compartir por correo" aria-label="Compartir por correo">' + I.mail + '</a>';
+    document.body.appendChild(pop);
+    capaSuperior(pop);
+    pop.addEventListener('click', function(e){
+      var el = e.target.closest('a,button'); if (!el) return;
+      e.stopPropagation();
+      var a = el.getAttribute('data-a');
+      if (el.classList.contains('gx-fb')) { e.preventDefault(); abrir(el.href); cerrar(false); return; }
+      if (!a) { setTimeout(function(){ cerrar(false); }, 50); return; }
+      if (a === 'copy') { copiar(url).then(function(ok){ aviso(ok ? '¡Enlace copiado!' : 'No se pudo copiar el enlace'); }); cerrar(true); }
+      if (a === 'ig') {
+        // Instagram no permite compartir enlaces desde la web: en el celular se abre el menú
+        // del sistema (donde aparece Instagram); en el computador se copia el enlace.
+        if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+          cerrar(false); navigator.share({ title: titulo, url: url }).catch(function(){});
+        } else {
+          copiar(url).then(function(ok){ aviso(ok ? 'Enlace copiado: pégalo en tu historia, publicación o mensaje de Instagram' : 'No se pudo copiar el enlace'); });
+          cerrar(true);
+        }
+      }
+    });
+    reubicar();
+    requestAnimationFrame(function(){ if (pop) pop.classList.add('on'); });
+    pop.querySelector('button').focus({ preventScroll: true });
+    setTimeout(function(){
+      document.addEventListener('click', fuera, true);
+      document.addEventListener('keydown', teclas, true);
+      window.addEventListener('scroll', reubicar, true);
+      window.addEventListener('resize', reubicar);
+    }, 0);
+  };
+  // Botón Compartir en las tarjetas del blog
+  function enTarjeta(card){
+    if (card.querySelector(':scope > .gx-share-card')) return;
+    var a = card.matches('a[href*="blog/"]') ? card : card.querySelector('a[href*="blog/"]');
+    if (!a) return;
+    var h = card.querySelector('h2,h3,h4');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'gx-share-btn gx-share-card';
+    b.setAttribute('aria-label', 'Compartir' + (h ? ': ' + h.textContent.trim() : ' este artículo'));
+    b.title = 'Compartir'; b.innerHTML = I.share;
+    var parar = function(e){ e.stopPropagation(); };
+    b.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      window.gxCompartir(b, a.getAttribute('href'), h ? h.textContent : '');
+    });
+    b.addEventListener('keydown', parar); b.addEventListener('pointerdown', parar); b.addEventListener('mousedown', parar);
+    if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
+    card.appendChild(b);
+  }
+  window.gxTarjetas = function(selector){
+    var poner = function(){ [].forEach.call(document.querySelectorAll(selector), enTarjeta); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poner); else poner();
+    var t; new MutationObserver(function(){ clearTimeout(t); t = setTimeout(poner, 60); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  };
+  // Recuerda el artículo que se está abriendo (para los modales que se llenan dinámicamente)
+  document.addEventListener('click', function(e){
+    if (!e.target.closest || e.target.closest('.gx-share-pop,[data-gx-compartir],.gx-share-card')) return;
+    var a = e.target.closest('a[href*="blog/"]');
+    var caja = e.target.closest('article,li,[class*="card"],[class*="post"],[class*="nota"]');
+    if (!a && caja) a = caja.querySelector('a[href*="blog/"]');
+    if (!a) return;
+    caja = a.closest('article,li,[class*="card"],[class*="post"],[class*="nota"]');
+    var h = caja && caja.querySelector('h2,h3,h4');
+    window.gxArticuloActual = { url: a.href, titulo: (h ? h.textContent : a.textContent).trim() };
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-gx-compartir]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    window.gxCompartir(b, b.getAttribute('data-url'), b.getAttribute('data-titulo'));
+  });
+})();
+</script>
+<!-- ═══ fin GestixPro · Compartir ═══ -->
+
 </body>
 </html>
