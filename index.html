@@ -266,6 +266,19 @@ p{ text-wrap:pretty; }
 }
 .navbar.is-scrolled .cart-btn{ border-color:rgba(255,255,255,.25); color:#fff; background:rgba(255,255,255,.08); }
 .cart-btn:hover{ background:var(--turquoise); border-color:var(--turquoise); color:var(--dark); }
+/* Botón de audio del video del hero en el menú: aparece solo cuando el
+   usuario activó el sonido y se desplazó fuera de la sección de inicio,
+   para poder silenciarlo o reactivarlo sin volver arriba. */
+.nav-audio-btn{
+  display:none; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.06); align-items:center; justify-content:center; color:#fff;
+  transition:background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+.nav-audio-btn svg{ width:20px; height:20px; }
+.navbar.is-scrolled .nav-audio-btn{ border-color:rgba(255,255,255,.25); background:rgba(255,255,255,.08); }
+.nav-audio-btn:hover{ background:var(--turquoise); border-color:var(--turquoise); color:var(--dark); }
+body.hero-audio-engaged:not(.hero-in-view):not(.hero-video-off) .nav-audio-btn{ display:flex; animation:navAudioIn .3s var(--ease); }
+@keyframes navAudioIn{ from{ opacity:0; transform:scale(.85); } to{ opacity:1; transform:scale(1); } }
 .cart-count{
   position:absolute; top:-4px; right:-4px; min-width:18px; height:18px; padding:0 4px; border-radius:999px;
   background:var(--turquoise); color:var(--dark); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;
@@ -1306,6 +1319,10 @@ html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="nav-actions">
+      <button class="nav-audio-btn" id="navAudioBtn" type="button" aria-pressed="true" aria-label="Silenciar el video de inicio">
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="display:none;"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m16.5 9.5 4 4M20.5 9.5l-4 4"/></svg>
+        <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
       <button class="cart-btn" id="cartOpenBtn" aria-label="Abrir carro de compras" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg>
         <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
@@ -2413,6 +2430,14 @@ html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
     heroVideo.addEventListener('playing', function(){ setHeroPlayIcon(false); });
     heroVideo.addEventListener('pause', function(){ setHeroPlayIcon(true); });
 
+    var navAudioBtn = document.getElementById('navAudioBtn');
+    if (navAudioBtn){
+      navAudioBtn.addEventListener('click', function(){
+        setHeroMuted(!heroVideo.muted, true);
+        navAudioBtn.blur();
+      });
+    }
+
     heroRestartBtn.addEventListener('click', function(){
       heroVideo.currentTime = 0;
       heroVideo.play();
@@ -2420,8 +2445,22 @@ html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
       heroRestartBtn.blur();
     });
 
-    function setHeroMuted(muted){
+    /* fromNav = true cuando se usa el botón del menú: ahí silenciar no lo
+       esconde, para que el usuario pueda volver a activar el audio. Silenciar
+       desde los controles del hero (o apagar el video) sí lo retira. */
+    function setHeroMuted(muted, fromNav){
       heroVideo.muted = muted;
+      if (!muted){
+        document.body.classList.add('hero-audio-engaged');
+      } else if (!fromNav){
+        document.body.classList.remove('hero-audio-engaged');
+      }
+      if (navAudioBtn){
+        navAudioBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+        navAudioBtn.setAttribute('aria-label', muted ? 'Activar sonido del video de inicio' : 'Silenciar el video de inicio');
+        navAudioBtn.querySelector('.icon-muted').style.display = muted ? '' : 'none';
+        navAudioBtn.querySelector('.icon-sound').style.display = muted ? 'none' : '';
+      }
       if (muted){
         heroMuteBtn.setAttribute('aria-pressed','false');
         heroMuteBtn.setAttribute('aria-label','Activar sonido del video');
