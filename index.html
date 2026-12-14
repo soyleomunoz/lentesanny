@@ -3108,6 +3108,14 @@ html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
 
     function travelToTarget(){
       if (atTarget || isAnimating) return;
+      /* Con el texto del hero oculto (modo video) no hay vuelo: los lentes
+         aparecen fijos directamente en "Qué es Anny". */
+      if (heroSection.classList.contains('text-hidden')){
+        heroProductImg.style.opacity = '0';
+        targetBox.classList.add('is-filled');
+        atTarget = true;
+        return;
+      }
       /* Se oculta primero la imagen real del hero para que la pausa/reanudación
          de su animación de flotado (dentro de heroHomeRect) no se llegue a ver. */
       heroProductImg.style.opacity = '0';
