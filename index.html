@@ -3060,7 +3060,7 @@ html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
     /* Centro (x,y) de un rect, usado para trazar la curva de la trayectoria. */
     function center(rect){ return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; }
 
-    function travel(fromRect, toRect, onArrive){
+    function travel(fromRect, toRect, onArrive, abortIf){
       isAnimating = true;
       flying.classList.add('is-active');
 
@@ -3088,6 +3088,10 @@ html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
         var height = fromRect.height + (toRect.height - fromRect.height) * eased;
 
         placeFlying(cy - height / 2, cx - width / 2, width, height);
+
+        /* Si mientras suben se oculta el texto del hero, el vuelo se corta y
+           los lentes desaparecen junto con el resto del contenido. */
+        if (t < 1 && abortIf && abortIf()) t = 1;
 
         if (t < 1){
           requestAnimationFrame(frame);
@@ -3117,13 +3121,22 @@ html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
 
     function travelToHero(){
       if (!atTarget || isAnimating) return;
+      /* Con el texto del hero oculto los lentes no tienen dónde verse: se
+         devuelven en silencio, sin animación, y reaparecen solo cuando el
+         usuario elige "Mostrar texto" (fundido propio de .hero-product). */
+      if (heroSection.classList.contains('text-hidden')){
+        targetBox.classList.remove('is-filled');
+        heroProductImg.style.opacity = '';
+        atTarget = false;
+        return;
+      }
       var startRect = docRect(targetImg);
       var endRect = heroHomeRect();
       targetBox.classList.remove('is-filled');
       travel(startRect, endRect, function(){
         heroProductImg.style.opacity = '';
         atTarget = false;
-      });
+      }, function(){ return heroSection.classList.contains('text-hidden'); });
     }
 
     /* Reconcilia el estado real con el deseado: garantiza que, al volver a
