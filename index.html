@@ -2539,7 +2539,19 @@ html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
     }
 
     document.addEventListener('keydown', function(e){
-      if (!heroVisible || isOtherControlFocused()) return;
+      /* Fuera del hero, la tecla M controla el botón de audio del menú
+         (solo cuando está visible y sin estar escribiendo en un campo). */
+      if (!heroVisible){
+        if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey && navAudioBtn){
+          var el = document.activeElement;
+          var typing = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+          if (!typing && getComputedStyle(navAudioBtn).display !== 'none'){
+            navAudioBtn.click();
+          }
+        }
+        return;
+      }
+      if (isOtherControlFocused()) return;
 
       if (heroSection.classList.contains('video-off')){
         if (e.key === 'Enter'){
